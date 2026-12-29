@@ -155,7 +155,7 @@ bool input_mouse(int16_t *dx, int16_t *dy, int8_t *dz, uint8_t *buttons) {
     uint8_t b;
     if (!frank_input_mouse(&x, &y, &w, &b)) return false;
     *dx = (int16_t)x;
-    *dy = (int16_t)y;
+    *dy = (int16_t)-y;      /* frank-sdk: up is +; the screen: down */
     *dz = (int8_t)w;
     *buttons = b;
     return true;
